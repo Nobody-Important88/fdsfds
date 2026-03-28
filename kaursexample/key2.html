@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Keyboard Event Example</title>
+</head>
+<body>
+    <p>Press any key combination (e.g., Shift + A, Ctrl + B , Alt + C):</p>
+    <div id="info">Press keys to see which are pressed...</div>
+    <script>
+        const infoDiv = document.getElementById('info');
+
+        document.addEventListener('keydown', function(event) {
+            let msg = `Key "${event.key}" pressed.`;
+            if (event.shiftKey) {
+                msg += " Shift key is also pressed.";
+            }
+            if (event.altKey) {
+                msg += " Alt key is also pressed.";
+            }
+            if (event.ctrlKey) {
+                msg += " Ctrl key is also pressed.";
+            }
+            infoDiv.textContent = msg;
+
+            // Prevent default action to stop usual browser control behavior
+            event.preventDefault();
+        });
+    </script>
+</body>
+</html>
+<!--
+JavaScript:
+An event listener is added to the whole document to listen for keydown events.
+The script checks for the state of the Shift, Alt, and Ctrl keys by accessing event.shiftKey, event.altKey, and event.ctrlKey.
+It concatenates messages to msg based on which modifier keys are pressed along with the primary key.
+Using event.preventDefault() is optional but useful if you want to prevent the browser from performing the default actions associated with certain key combinations, like opening a context menu or zooming.
+
+
+-->

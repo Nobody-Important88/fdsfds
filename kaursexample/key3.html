@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+  <title>Keyup Demo</title>
+  <script>
+    window.addEventListener("DOMContentLoaded", loadedHandler);
+        
+        function loadedHandler() {        
+           let textBox = document.querySelector("#name");
+           textBox.addEventListener("keyup", keyupHandler);
+        }
+                
+        function keyupHandler(event) {
+           if (event.key == "Enter") {
+              let textBox = event.target;
+              alert("Hello, " + textBox.value + "!");
+           }
+        }
+      
+  </script>
+  <body>
+    <label for="id">Name?</label>
+    <input type="text" id="name">
+  </body>        
+</html>
+
+<!--
+The window's addEventListener() method registers the handler loadedHandler() for the DOMContentLoaded event.
+After the rest of the HTML is loaded and parsed, the DOMContentLoaded event occurs, and loadedHandler() is called.
+The text box's addEventListener() method registers the handler keyupHandler() for the keyup event.
+When the user types the first letter, a keyup event occurs, which results in keyupHandler() being called.
+The event.key is a string representing the pressed key ("P" for key P).
+Each keyup causes keyupHandler() to execute. When the user presses Enter, event.key is "Enter", 
+and the if statement is true.
+event.target is the text box object that caused the keyup event. An alert dialog displays "Hello, Pam!"
+
+
+
+-->

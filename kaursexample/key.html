@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Key Events Together</title>
+</head>
+<body>
+    <p>Press and hold any key:</p>
+    <div id="status">Key status will be shown here...</div>
+    <script>
+        const statusDiv = document.getElementById('status');
+
+        document.addEventListener('keydown', function(event) {
+            statusDiv.textContent = `Key "${event.key}" is pressed down.`;
+        });
+
+        document.addEventListener('keyup', function(event) {
+            statusDiv.textContent = `Key "${event.key}" was released.`;
+        });
+    </script>
+</body>
+</html>
